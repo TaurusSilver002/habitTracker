@@ -1,0 +1,251 @@
+{
+  "info": {
+    "name": "Habit Tracker API",
+    "description": "Personal Habit Tracking & Streak Management REST API",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{jwt_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    },
+    {
+      "key": "jwt_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.environment.set('jwt_token', response.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Habits",
+      "item": [
+        {
+          "name": "Create Habit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Drink 8 glasses of water\",\n  \"description\": \"Stay hydrated throughout the day\",\n  \"frequency\": \"daily\",\n  \"tags\": [\"health\", \"wellness\"],\n  \"reminder_time\": \"08:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/habits",
+              "host": ["{{base_url}}"],
+              "path": ["habits"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Habits",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/habits?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["habits"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "tag",
+                  "value": "health",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Habit by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/habits/1",
+              "host": ["{{base_url}}"],
+              "path": ["habits", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Habit",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Drink 10 glasses of water\",\n  \"description\": \"Increased hydration goal\",\n  \"tags\": [\"health\", \"wellness\", \"fitness\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/habits/1",
+              "host": ["{{base_url}}"],
+              "path": ["habits", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Habit",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/habits/1",
+              "host": ["{{base_url}}"],
+              "path": ["habits", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Habit Tracking",
+      "item": [
+        {
+          "name": "Track Habit Completion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2024-01-15\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/habits/1/track",
+              "host": ["{{base_url}}"],
+              "path": ["habits", "1", "track"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Habit History",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/habits/1/history?days=7",
+              "host": ["{{base_url}}"],
+              "path": ["habits", "1", "history"],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "7"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
